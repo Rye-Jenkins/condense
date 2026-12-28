@@ -1,6 +1,6 @@
-# condense50
+# condense
 
-Turn any article into clean "over the shoulder" slide images for a talk or a deck, styled like the site it came from: its fonts, colors and logo. Open an article, click the condense50 button, pick what you want, and download PNGs.
+Turn any article into clean "over the shoulder" slide images for a talk or a deck, styled like the site it came from: its fonts, colors and logo. Open an article, click the condense button, pick what you want, and download PNGs.
 
 ![A headline slide made from a NASA article: the NASA logo and name, the headline in NASA's font, and the author's byline](docs/images/headline.jpg)
 
@@ -30,7 +30,7 @@ Every slide comes in **16:9** and **1:1**, either as a **filled slide** or as a 
 
 Pick the photo from the thumbnails, or click **↻ Different photo** on any set to try another one from the article.
 
-![The condense50 panel: editable title, author, site name and colors on the left, photo thumbnails, the quote picker, and slide previews with Download PNG buttons](docs/images/panel.jpg)
+![The condense panel: editable title, author, site name and colors on the left, photo thumbnails, the quote picker, and slide previews with Download PNG buttons](docs/images/panel.jpg)
 
 *Examples made from [a NASA article](https://www.nasa.gov/news-release/nasa-releases-first-images-from-nancy-grace-roman-space-telescope/) (NASA text and images are public domain).*
 
@@ -38,24 +38,24 @@ Pick the photo from the thumbnails, or click **↻ Different photo** on any set 
 
 Works on any article you can see in Chrome, including paywalled ones you're logged into, and uses the site's real fonts. Takes about a minute.
 
-1. **[Download condense50-extension.zip](https://github.com/Rye-Jenkins/condense50/releases/latest/download/condense50-extension.zip)** and double-click it to unzip. You get a folder called `condense50`.
+1. **[Download condense-extension.zip](https://github.com/Rye-Jenkins/condense/raw/main/download/condense-extension.zip)** and double-click it to unzip. You get a folder called `condense`.
 2. **Move that folder somewhere permanent**, like Documents. Chrome runs the extension from it, so deleting or moving it later removes the extension.
 3. In Chrome, go to **chrome://extensions** (type it in the address bar).
 4. Turn on **Developer mode** (switch in the top right).
-5. Click **Load unpacked** and choose the `condense50` folder.
-6. Click the puzzle-piece icon in Chrome's toolbar and **pin** condense50 so its button stays visible.
+5. Click **Load unpacked** and choose the `condense` folder.
+6. Click the puzzle-piece icon in Chrome's toolbar and **pin** condense so its button stays visible.
 
 Chrome may sometimes warn about developer-mode extensions; that's expected and safe to dismiss. If Developer mode is greyed out, your work computer's IT settings block it.
 
-**Use it:** on any article, click the condense50 button. Edit anything that came out wrong, pick a quote and a photo, and click **Download PNG** on the versions you want.
+**Use it:** on any article, click the condense button. Edit anything that came out wrong, pick a quote and a photo, and click **Download PNG** on the versions you want.
 - Highlight a sentence before clicking and it becomes the quote.
 - Press Esc, click Close, or click the button again to dismiss.
 
-**Update to a new version:** download the zip again, replace your `condense50` folder with the new one, then click the reload arrow on condense50 in chrome://extensions.
+**Update to a new version:** download the zip again, replace your `condense` folder with the new one, then click the reload arrow on condense in chrome://extensions.
 
 ## Local app (Mac)
 
-For working from this repo: paste an article URL instead of using the extension. Double-click **condense50.app**; it starts the tool in the background and opens it in your browser. Keep the app in this folder (you can drag it to the Dock for a shortcut). The background server quits on its own about 5 minutes after you close the tab.
+For working from this repo: paste an article URL instead of using the extension. Double-click **condense.app**; it starts the tool in the background and opens it in your browser. Keep the app in this folder (you can drag it to the Dock for a shortcut). The background server quits on its own about 5 minutes after you close the tab.
 
 Needs Node.js 20 or newer (nodejs.org), no other dependencies. Without the app: `node server.js`, then open http://localhost:8050. `node test.js` runs the self-check.
 
@@ -63,7 +63,7 @@ Some sites with bot protection (NYT, AP, NPR) refuse the local app's requests; t
 
 ## Publishing a new extension version
 
-Bump `version` in `manifest.json`, commit and push, then run `./release.sh`. It zips the extension files and publishes a GitHub release; the download link above always points to the newest one.
+Commit your changes, bump `version` in `manifest.json`, then run `./release.sh`. It zips the extension files into `download/`, commits the zip and pushes; the download link above always gets the newest one.
 
 To change the icon, edit `icons/make-icons.html`, open it in Chrome, and save the PNGs it prints (as base64) into `icons/`.
 

@@ -5,7 +5,7 @@ const $ = id => document.getElementById(id);
 const status = t => { $('status').textContent = t; };
 setInterval(() => fetch('/ping').catch(() => {}), 60000); // keeps the local server alive while this tab is open
 
-const ui = C50.mount($('panel'));
+const ui = Condense.mount($('panel'));
 
 $('go').addEventListener('submit', async e => {
   e.preventDefault();
@@ -20,12 +20,12 @@ async function analyze(url) {
   const base = r.headers.get('X-Final-Url') || url;
   const doc = new DOMParser().parseFromString(await r.text(), 'text/html');
 
-  const meta = C50.extractMeta(doc, base);
+  const meta = Condense.extractMeta(doc, base);
   status('Reading the site’s fonts and colors…');
   const { style, fontNote } = await sniffStyle(doc, base, meta.title);
-  const logo = await C50.loadLogo(doc, base, px);
-  const images = C50.extractImages(doc, base, meta.author);
-  const { paragraphs } = C50.show(ui, { doc, meta, style, logo, fontNote, images, toSrc: px, thumbSrc: px });
+  const logo = await Condense.loadLogo(doc, base, px);
+  const images = Condense.extractImages(doc, base, meta.author);
+  const { paragraphs } = Condense.show(ui, { doc, meta, style, logo, fontNote, images, toSrc: px, thumbSrc: px });
   $('panel').hidden = false;
   if (!paragraphs) status('Got the headline, but no article text (paywall or app-rendered page?). Paste a quote in by hand, or use the Chrome extension.');
   else if (/just a moment|access denied|are you a robot|captcha/i.test(meta.title)) status('The site returned a bot-check page, not the article. Try the Chrome extension.');
@@ -58,15 +58,15 @@ async function sniffStyle(doc, base, title) {
   frame.srcdoc = '<!doctype html>' + clone.documentElement.outerHTML;
   await new Promise(res => { frame.onload = res; document.body.append(frame); });
   const idoc = frame.contentDocument, win = frame.contentWindow;
-  const style = C50.styleFromDocument(idoc, title); // plain values, safe after the frame is removed
+  const style = Condense.styleFromDocument(idoc, title); // plain values, safe after the frame is removed
 
-  const wanted = new Set([style.head.family, style.body.family].flatMap(f => f.split(',')).map(C50.unquote));
+  const wanted = new Set([style.head.family, style.body.family].flatMap(f => f.split(',')).map(Condense.unquote));
   const loads = [];
   for (const sheet of idoc.styleSheets) {
     let rules; try { rules = sheet.cssRules; } catch { continue; }
     for (const r of rules) {
       if (!(r instanceof win.CSSFontFaceRule)) continue;
-      const fam = C50.unquote(r.style.getPropertyValue('font-family'));
+      const fam = Condense.unquote(r.style.getPropertyValue('font-family'));
       if (!wanted.has(fam)) continue;
       const ff = new FontFace(fam, r.style.getPropertyValue('src'), {
         weight: r.style.getPropertyValue('font-weight') || 'normal',
@@ -80,7 +80,7 @@ async function sniffStyle(doc, base, title) {
   const loaded = new Set((await Promise.race([Promise.all(loads), new Promise(r => setTimeout(() => r([]), 8000))])).filter(Boolean));
   frame.remove();
 
-  const first = f => C50.unquote(f.split(',')[0]);
+  const first = f => Condense.unquote(f.split(',')[0]);
   const ok = f => loaded.has(f) || /^(serif|sans-serif|monospace|system-ui|-apple-system|cursive)$/i.test(f) || document.fonts.check(`16px "${f}"`);
   const desc = f => first(f) + (ok(first(f)) ? '' : ' (not loaded, using fallback)');
   return { style, fontNote: `Headline font: ${desc(style.head.family)} · Body font: ${desc(style.body.family)}` };

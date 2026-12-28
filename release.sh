@@ -1,11 +1,14 @@
 #!/bin/bash
-# Publish the extension: bump "version" in manifest.json, commit and push, then run ./release.sh
+# Publish the extension: bump "version" in manifest.json, then run ./release.sh
+# It rebuilds the zip that the README links to, commits it and pushes.
 set -euo pipefail
 cd "$(dirname "$0")"
 V=$(node -p "require('./manifest.json').version")
-rm -rf build && mkdir -p build/condense50
-cp manifest.json background.js content.js core.js build/condense50/ && mkdir build/condense50/icons && cp icons/*.png build/condense50/icons/
-(cd build && zip -qr condense50-extension.zip condense50)
-gh release create "v$V" build/condense50-extension.zip --title "condense50 v$V" --notes "**Install:** download condense50-extension.zip below, then follow the steps at https://github.com/Rye-Jenkins/condense50#install-the-chrome-extension
-
-**Updating from an older version:** replace your condense50 folder with the new one, then click the reload arrow on condense50 in chrome://extensions."
+rm -rf build && mkdir -p build/condense/icons download
+cp manifest.json background.js content.js core.js build/condense/ && cp icons/*.png build/condense/icons/
+rm -f download/condense-extension.zip
+(cd build && zip -qrX ../download/condense-extension.zip condense)
+[ "${1:-}" = "--build-only" ] && exit 0
+git add manifest.json download/condense-extension.zip
+git commit -m "Release v$V"
+git push

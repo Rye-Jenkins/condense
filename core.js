@@ -1,7 +1,7 @@
-// condense50 core: read an article document, show the picker panel, draw the slide images.
+// condense core: read an article document, show the picker panel, draw the slide images.
 // Shared by the local app (app.js) and the Chrome extension (content.js).
 // Guarded so the extension can inject it more than once into the same page.
-window.C50 ??= (() => {
+window.Condense ??= (() => {
 const clean = t => String(t || '').replace(/\s+/g, ' ').trim();
 const unquote = s => s.trim().replace(/^["']|["']$/g, '');
 const slugify = t => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'slide';
@@ -137,8 +137,8 @@ async function loadLogo(doc, base, toSrc) {
 const PANEL_CSS = `
 :host { all: initial; }
 * { box-sizing: border-box; }
-.c50 { font: 15px/1.4 system-ui, sans-serif; color: #1a1a1a; background: #f4f4f2; display: grid; grid-template-columns: 380px 1fr; gap: 24px; padding: 24px 28px; }
-.c50.overlay { position: fixed; inset: 0; z-index: 2147483647; overflow: auto; align-content: start; }
+.condense { font: 15px/1.4 system-ui, sans-serif; color: #1a1a1a; background: #f4f4f2; display: grid; grid-template-columns: 380px 1fr; gap: 24px; padding: 24px 28px; }
+.condense.overlay { position: fixed; inset: 0; z-index: 2147483647; overflow: auto; align-content: start; }
 .bar { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; }
 .bar strong { font-size: 18px; }
 button { padding: 10px 16px; font: 15px system-ui; border: 0; border-radius: 6px; background: #1a1a1a; color: #fff; cursor: pointer; }
@@ -168,11 +168,11 @@ figcaption button { padding: 6px 10px; font-size: 13px; }
 h2 .again { margin-left: 10px; padding: 4px 10px; font-size: 12px; font-weight: 600; background: #fff; color: #1a1a1a; border: 1px solid #bbb; }
 h2 .again:hover { background: #e8eefc; }
 [hidden] { display: none !important; }
-@media (max-width: 900px) { .c50 { grid-template-columns: 1fr; } }
+@media (max-width: 900px) { .condense { grid-template-columns: 1fr; } }
 `;
 
 const PANEL_HTML = `
-<div class="bar" id="bar" hidden><strong>condense50</strong><button id="close" aria-label="Close condense50">Close</button></div>
+<div class="bar" id="bar" hidden><strong>condense</strong><button id="close" aria-label="Close condense">Close</button></div>
 <section>
   <h2>Details <small>(edit anything that came out wrong)</small></h2>
   <label>Title <textarea id="title" rows="2"></textarea></label>
@@ -219,7 +219,7 @@ function mount(host, { overlay = false, onClose } = {}) {
   sheet.replaceSync(PANEL_CSS);
   shadow.adoptedStyleSheets = [sheet];
   const main = document.createElement('div');
-  main.className = 'c50' + (overlay ? ' overlay' : '');
+  main.className = 'condense' + (overlay ? ' overlay' : '');
   main.innerHTML = PANEL_HTML; // shortcut: pages enforcing Trusted Types would block this; build nodes by hand if one matters.
   shadow.append(main);
   const ui = { $: id => shadow.getElementById(id), shadow, S: null };

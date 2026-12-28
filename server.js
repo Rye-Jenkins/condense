@@ -16,7 +16,7 @@ const FILES = {
 // The hidden copy of the article inherits this too, so it can only load things through /proxy.
 const CSP = "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'";
 // A fake Chrome UA gets blocked more often (it mismatches the TLS fingerprint), so be honest.
-const UA = 'condense50/1.0 (article slide maker)';
+const UA = 'condense/1.0 (article slide maker)';
 const TIMEOUT_MS = 20000;
 const MAX_BYTES = 50 * 1024 * 1024;
 
@@ -92,7 +92,7 @@ const server = http.createServer(async (req, res) => {
 });
 
 if (require.main === module) {
-  server.listen(PORT, '127.0.0.1', () => console.log(`condense50 on http://localhost:${PORT}`)); // this machine only
+  server.listen(PORT, '127.0.0.1', () => console.log(`condense on http://localhost:${PORT}`)); // this machine only
   setInterval(() => { if (Date.now() - lastSeen > IDLE_MS) process.exit(0); }, 30000).unref();
 }
 module.exports = { isPrivateIp, server };

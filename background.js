@@ -1,4 +1,4 @@
-// Toolbar button: open (or close) the condense50 panel on the current page.
+// Toolbar button: open (or close) the condense panel on the current page.
 chrome.action.onClicked.addListener(tab => {
   chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ['core.js', 'content.js'] })
     .catch(() => {}); // Chrome's own pages and the Web Store don't allow it

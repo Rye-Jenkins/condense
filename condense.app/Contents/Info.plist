@@ -2,9 +2,9 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-  <key>CFBundleName</key><string>condense50</string>
-  <key>CFBundleIdentifier</key><string>local.condense50</string>
-  <key>CFBundleExecutable</key><string>condense50</string>
+  <key>CFBundleName</key><string>condense</string>
+  <key>CFBundleIdentifier</key><string>local.condense</string>
+  <key>CFBundleExecutable</key><string>condense</string>
   <key>CFBundlePackageType</key><string>APPL</string>
   <key>CFBundleVersion</key><string>1</string>
   <key>LSUIElement</key><true/>
