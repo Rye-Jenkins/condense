@@ -38,7 +38,7 @@ Pick the photo from the thumbnails, or click **↻ Different photo** on any set 
 
 Works on any article you can see in Chrome, including paywalled ones you're logged into, and uses the site's real fonts. Takes about a minute.
 
-1. **[Download condense50-extension.zip](https://github.com/Jenks-omj/condense50/releases/latest/download/condense50-extension.zip)** and double-click it to unzip. You get a folder called `condense50`.
+1. **[Download condense50-extension.zip](https://github.com/Rye-Jenkins/condense50/releases/latest/download/condense50-extension.zip)** and double-click it to unzip. You get a folder called `condense50`.
 2. **Move that folder somewhere permanent**, like Documents. Chrome runs the extension from it, so deleting or moving it later removes the extension.
 3. In Chrome, go to **chrome://extensions** (type it in the address bar).
 4. Turn on **Developer mode** (switch in the top right).
